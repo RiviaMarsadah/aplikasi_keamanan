@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_state_provider.dart';
@@ -15,34 +14,18 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Consumer<AppStateProvider>(
       builder: (context, provider, child) {
-        return PopScope(
-          // Disable back button ketika mode aktif
-          canPop: !provider.isModeActive,
-          onPopInvokedWithResult: (bool didPop, dynamic result) {
-            if (!didPop && provider.isModeActive) {
-              // Tampilkan pesan bahwa back button dinonaktifkan
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Mode pinning aktif. Tombol back dinonaktifkan.'),
-                  duration: Duration(seconds: 2),
-                ),
-              );
-            }
-          },
-          child: Scaffold(
+        return Scaffold(
             appBar: AppBar(
-              title: const Text('Activity Monitor & Penalty'),
+            title: const Text('Sistem Keamanan'),
               backgroundColor: Theme.of(context).colorScheme.inversePrimary,
               centerTitle: true,
-              // Nonaktifkan back button di AppBar juga
-              automaticallyImplyLeading: !provider.isModeActive,
             ),
             body: Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // Status Card
+                  // Card status mode
                   Card(
                     elevation: 4,
                     child: Padding(
@@ -64,8 +47,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             decoration: BoxDecoration(
                               color: provider.isModeActive
-                                  ? Colors.green.withOpacity(0.2)
-                                  : Colors.grey.withOpacity(0.2),
+                                             ? Colors.green.withValues(alpha: 0.2)
+                                             : Colors.grey.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
@@ -98,7 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             const SizedBox(height: 10),
                             const Text(
-                              'Aplikasi terkunci. Tombol back dan navigasi dinonaktifkan.',
+                              'Aplikasi terkunci.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 14,
@@ -112,18 +95,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 40),
 
-                  // Control Buttons
+                  // Tombol aktifkan/nonaktifkan mode
                   SizedBox(
                     width: double.infinity,
                     child: provider.isModeActive
                         ? ElevatedButton.icon(
                             onPressed: () async {
+                              // Konfirmasi sebelum nonaktifkan
                               final confirmed = await showDialog<bool>(
                                 context: context,
                                 builder: (context) => AlertDialog(
                                   title: const Text('Nonaktifkan Mode?'),
                                   content: const Text(
-                                    'Apakah Anda yakin ingin menonaktifkan mode pinning?',
+                                    'Apakah Anda yakin ingin menonaktifkan mode keamanan?',
                                   ),
                                   actions: [
                                     TextButton(
@@ -142,13 +126,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
                               if (confirmed == true) {
                                 await provider.disableMode();
-                                if (context.mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text('Mode dinonaktifkan'),
-                                    ),
-                                  );
-                                }
                               }
                             },
                             icon: const Icon(Icons.stop),
@@ -168,13 +145,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         : ElevatedButton.icon(
                             onPressed: () async {
                               await provider.enableMode();
-                              if (context.mounted) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Mode pinning diaktifkan'),
-                                  ),
-                                );
-                              }
                             },
                             icon: const Icon(Icons.play_arrow),
                             label: const Text(
@@ -192,7 +162,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                   ),
                 ],
-              ),
             ),
           ),
         );

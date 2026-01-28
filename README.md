@@ -1,6 +1,6 @@
-# Activity Monitor & Penalty
+# Sistem Keamanan
 
-Aplikasi simulasi keamanan untuk test CAT yang dilengkapi dengan fitur monitoring aktivitas pengguna dan sistem pelanggaran otomatis.
+Aplikasi sistem keamanan untuk test CAT yang mengimplementasikan berbagai mekanisme keamanan untuk mencegah kecurangan selama ujian berlangsung.
 
 ## Fitur Utama
 
@@ -9,20 +9,11 @@ Aplikasi simulasi keamanan untuk test CAT yang dilengkapi dengan fitur monitorin
 - **Mencegah Screen Record**: Aplikasi tidak dapat di-screen record saat mode aktif
 - **Mencegah Split Screen**: Aplikasi tidak dapat dibagi layar (split screen)
 - **Mencegah Floating Window**: Aplikasi tidak dapat dijadikan jendela mengambang
-
-### 📊 Monitoring Aktivitas
-- **Tracking Keluar Aplikasi**: Sistem otomatis mencatat setiap kali pengguna keluar dari aplikasi
-- **Counter Log Aktivitas**: Menampilkan jumlah total aktivitas keluar aplikasi
-- **Deteksi Pelanggaran**: Otomatis mendeteksi jika pengguna keluar lebih dari 10 detik
-- **Counter Pelanggaran**: Menampilkan jumlah pelanggaran yang terjadi
-
-### ⚠️ Sistem Pelanggaran
-- **Notifikasi Pelanggaran**: Memberikan notifikasi setiap kali terjadi pelanggaran
-- **Auto Stop**: Mode otomatis berhenti setelah 3 kali pelanggaran
-- **Notifikasi Auto Stop**: Memberikan notifikasi ketika mode dihentikan otomatis
+- **Screen Pinning**: Mengunci aplikasi dalam mode kiosk agar tidak bisa keluar
+- **Disable Back Button**: Menonaktifkan tombol back saat mode aktif
 
 ### 🎛️ Kontrol Mode
-- **Tombol Aktifkan Mode**: Mengaktifkan semua fitur keamanan dan monitoring
+- **Tombol Aktifkan Mode**: Mengaktifkan semua fitur keamanan
 - **Tombol Nonaktifkan Mode**: Menonaktifkan semua fitur keamanan
 - **Persistent State**: State aplikasi tersimpan dan akan dipulihkan saat aplikasi dibuka kembali
 
